@@ -7,15 +7,19 @@ import {
   ListTodo,
   X,
   Sparkles,
+  Check,
+  Clock,
+  Repeat,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { Task } from '../types';
+import { RoutineItem, Task } from '../types';
 import {
   addDaysISO,
   formatDisplayDate,
   formatTime12h,
   getDailyQuote,
   getGreeting,
+  getMotivationalThought,
   getTodayISO,
 } from '../utils/dateUtils';
 import { TaskCard } from '../components/tasks/TaskCard';
@@ -23,11 +27,12 @@ import { QuickTodoBuilder } from '../components/tasks/QuickTodoBuilder';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 
-type HomeFilter = 'all' | 'today' | 'completed' | 'important';
+type HomeFilter = 'all' | 'tasks' | 'routine' | 'completed';
 
 export function DashboardPage() {
   const {
     tasks,
+    routines,
     dailyReviews,
     settings,
     setActivePage,
@@ -35,6 +40,7 @@ export function DashboardPage() {
     setTaskModalState,
     toggleTaskCompletion,
     toggleTaskImportant,
+    toggleRoutineForDate,
     bulkRescheduleTasks,
     deleteTask,
     setDailyReviewOpen,
@@ -58,6 +64,7 @@ export function DashboardPage() {
 
   const greeting = getGreeting();
   const dailyQuote = useMemo(() => getDailyQuote(), []);
+  const todayWeekday = nowClock.getDay();
 
   const currentHHMM = `${String(nowClock.getHours()).padStart(2, '0')}:${String(
     nowClock.getMinutes()
@@ -66,14 +73,32 @@ export function DashboardPage() {
   const showReviewPrompt =
     !hasReviewedToday && currentHHMM >= (settings.dailyReviewTime || '20:00');
 
+  // Strictly today's tasks only (never future/next-day tasks)
   const todayTasks = useMemo(
     () => tasks.filter((t) => t.dueDate === todayISO),
     [tasks, todayISO]
   );
 
-  const totalCount = todayTasks.length;
-  const completedCount = todayTasks.filter((t) => t.completed).length;
-  const progressPct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+  // Today's connected Daily Routine items
+  const todayRoutines = useMemo(
+    () =>
+      routines
+        .filter((r) => r.repeatType === 'daily' || r.repeatDays.includes(todayWeekday))
+        .sort((a, b) => a.startTime.localeCompare(b.startTime)),
+    [routines, todayWeekday]
+  );
+
+  const totalTasksCount = todayTasks.length;
+  const completedTasksCount = todayTasks.filter((t) => t.completed).length;
+  const totalRoutinesCount = todayRoutines.length;
+  const completedRoutinesCount = todayRoutines.filter((r) =>
+    r.completedDates.includes(todayISO)
+  ).length;
+
+  const totalCombined = totalTasksCount + totalRoutinesCount;
+  const completedCombined = completedTasksCount + completedRoutinesCount;
+  const progressPct =
+    totalCombined === 0 ? 0 : Math.round((completedCombined / totalCombined) * 100);
 
   const overdueTasks = useMemo(
     () => tasks.filter((t) => !t.completed && t.dueDate < todayISO),
@@ -85,34 +110,57 @@ export function DashboardPage() {
     [todayTasks]
   );
 
-  const displayedTasks = useMemo(() => {
-    return tasks
-      .filter((t) => {
-        if (filter === 'today' && t.dueDate !== todayISO) return false;
-        if (filter === 'completed' && !t.completed) return false;
-        if (filter === 'important' && !t.important) return false;
-        if (filter === 'all' && t.dueDate !== todayISO && t.completed) return false;
-        if (searchQuery.trim()) {
-          return t.title.toLowerCase().includes(searchQuery.toLowerCase());
-        }
-        return true;
-      })
-      .sort((a, b) => {
-        if (a.completed !== b.completed) return a.completed ? 1 : -1;
-        return (a.startTime ?? '99:99').localeCompare(b.startTime ?? '99:99');
-      });
-  }, [tasks, filter, todayISO, searchQuery]);
+  type CombinedItem =
+    | { kind: 'task'; sortTime: string; completed: boolean; data: Task }
+    | { kind: 'routine'; sortTime: string; completed: boolean; data: RoutineItem };
+
+  const displayedItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const items: CombinedItem[] = [];
+
+    if (filter === 'all' || filter === 'tasks' || filter === 'completed') {
+      for (const t of todayTasks) {
+        if (filter === 'completed' && !t.completed) continue;
+        if (q && !t.title.toLowerCase().includes(q)) continue;
+        items.push({
+          kind: 'task',
+          sortTime: t.startTime ?? '99:99',
+          completed: t.completed,
+          data: t,
+        });
+      }
+    }
+
+    if (filter === 'all' || filter === 'routine' || filter === 'completed') {
+      for (const r of todayRoutines) {
+        const isDone = r.completedDates.includes(todayISO);
+        if (filter === 'completed' && !isDone) continue;
+        if (q && !r.title.toLowerCase().includes(q)) continue;
+        items.push({
+          kind: 'routine',
+          sortTime: r.startTime,
+          completed: isDone,
+          data: r,
+        });
+      }
+    }
+
+    return items.sort((a, b) => {
+      if (a.completed !== b.completed) return a.completed ? 1 : -1;
+      return a.sortTime.localeCompare(b.sortTime);
+    });
+  }, [todayTasks, todayRoutines, filter, searchQuery, todayISO]);
 
   const filterTabs: { id: HomeFilter; label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'today', label: "Today's Task" },
+    { id: 'all', label: 'All Today' },
+    { id: 'tasks', label: 'Tasks' },
+    { id: 'routine', label: 'Daily Routine' },
     { id: 'completed', label: 'Completed' },
-    { id: 'important', label: 'Important' },
   ];
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Top Bar: Avatar + Name/Greeting + Circular Search & Bell */}
+      {/* Top Bar: Avatar + Name/Greeting + Circular Search, Reflect & Bell */}
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
@@ -144,7 +192,7 @@ export function DashboardPage() {
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             className="w-10 h-10 rounded-full bg-[#161920]/90 border border-white/10 text-[#D1D5DB] hover:text-white flex items-center justify-center transition-colors"
-            aria-label="Search tasks"
+            aria-label="Search today"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -172,19 +220,30 @@ export function DashboardPage() {
           </button>
 
           {showReminders && (
-            <div className="absolute right-0 top-12 z-30 w-72 bg-[#161920] border border-white/10 rounded-3xl p-4 shadow-2xl animate-scale-in">
-              <div className="flex items-center justify-between mb-2.5">
+            <div className="absolute right-0 top-12 z-30 w-80 bg-[#161920] border border-white/10 rounded-3xl p-4 shadow-2xl animate-scale-in space-y-3">
+              {/* Motivational Thought Banner inside Reminders */}
+              <div className="p-3 rounded-2xl bg-[#BDD6FF]/12 border border-[#BDD6FF]/25">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#BDD6FF] flex items-center gap-1.5">
+                  <Sparkles className="w-3 h-3" />
+                  Daily Thought
+                </p>
+                <p className="text-xs text-white mt-1 leading-relaxed">
+                  “{getMotivationalThought()}”
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-white">Today’s Reminders</span>
                 <span className="text-[11px] text-[#9CA3AF]">
                   {reminderTasks.length} active
                 </span>
               </div>
               {reminderTasks.length === 0 ? (
-                <p className="text-xs text-[#6B7280] py-2">
-                  No pending reminders for today.
+                <p className="text-xs text-[#6B7280] py-1">
+                  No pending reminders right now. Stay consistent!
                 </p>
               ) : (
-                <ul className="space-y-2 max-h-56 overflow-y-auto">
+                <ul className="space-y-2 max-h-52 overflow-y-auto">
                   {reminderTasks.map((t) => (
                     <li
                       key={t.id}
@@ -211,7 +270,7 @@ export function DashboardPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search your tasks..."
+            placeholder="Search today's tasks & routine..."
             autoFocus
             className="flex-1 bg-transparent text-sm text-white placeholder-[#6B7280] focus:outline-none"
           />
@@ -245,7 +304,6 @@ export function DashboardPage() {
 
         {!hideProgressCard && (
           <div className="relative overflow-hidden bg-gradient-to-br from-[#DCEAFF] via-[#BDD6FF] to-[#98BDFC] text-[#0B0D12] rounded-3xl p-5 sm:p-6 shadow-2xl">
-            {/* Subtle decorative background rings */}
             <svg
               className="absolute -right-8 -bottom-10 w-44 h-44 opacity-20 pointer-events-none"
               viewBox="0 0 160 160"
@@ -261,10 +319,10 @@ export function DashboardPage() {
                   Daily Overview
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight">
-                  Priority Task Progress
+                  Today’s Routine & Tasks
                 </h3>
                 <p className="text-xs text-[#0B0D12]/75 font-medium mt-0.5">
-                  {completedCount}/{totalCount} Tasks Completed
+                  {completedCombined}/{totalCombined} Completed ({completedTasksCount}/{totalTasksCount} tasks · {completedRoutinesCount}/{totalRoutinesCount} routine)
                 </p>
               </div>
               <button
@@ -343,9 +401,34 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* My Task Filter Pills */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-white">My Task</h2>
+      {/* Quick To-Do Builder */}
+      <QuickTodoBuilder />
+
+      {/* Connected Today's Routine & Tasks Section */}
+      <section className="space-y-3.5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-white">
+            Today’s Schedule & Tasks
+          </h2>
+          <div className="flex items-center gap-3 text-xs">
+            <button
+              type="button"
+              onClick={() => setActivePage('routine')}
+              className="font-medium text-[#BDD6FF] hover:underline"
+            >
+              Edit Routine
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePage('tasks')}
+              className="font-medium text-[#9CA3AF] hover:text-white transition-colors"
+            >
+              All Tasks
+            </button>
+          </div>
+        </div>
+
+        {/* Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {filterTabs.map((tab) => {
             const active = filter === tab.id;
@@ -365,44 +448,86 @@ export function DashboardPage() {
             );
           })}
         </div>
-      </section>
 
-      {/* Quick To-Do Builder */}
-      <QuickTodoBuilder />
-
-      {/* Today's Task List */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white">Today’s Task</h2>
-          <button
-            type="button"
-            onClick={() => setActivePage('tasks')}
-            className="text-xs font-medium text-[#9CA3AF] hover:text-white transition-colors"
-          >
-            See All
-          </button>
-        </div>
-
-        {displayedTasks.length === 0 ? (
+        {displayedItems.length === 0 ? (
           <EmptyState
             icon={ListTodo}
-            title="No tasks yet"
-            description="Tap any everyday preset above or tap + to add your first task."
+            title="Nothing scheduled here yet"
+            description="Tap any everyday preset above or tap + to add a task for today."
             actionLabel="Create Task"
             onAction={() => openTaskModal({ dueDate: todayISO })}
           />
         ) : (
           <div className="space-y-3">
-            {displayedTasks.map((task) => (
-              <TaskCard
-                key={task.id}
-                task={task}
-                onToggle={toggleTaskCompletion}
-                onToggleImportant={toggleTaskImportant}
-                onEdit={(t) => setTaskModalState({ open: true, editingTask: t })}
-                onDelete={(t) => setTaskToDelete(t)}
-              />
-            ))}
+            {displayedItems.map((item) => {
+              if (item.kind === 'task') {
+                return (
+                  <TaskCard
+                    key={`task-${item.data.id}`}
+                    task={item.data}
+                    onToggle={toggleTaskCompletion}
+                    onToggleImportant={toggleTaskImportant}
+                    onEdit={(t) => setTaskModalState({ open: true, editingTask: t })}
+                    onDelete={(t) => setTaskToDelete(t)}
+                  />
+                );
+              }
+
+              // Connected Daily Routine Item Card
+              const routine = item.data;
+              const isDone = item.completed;
+              return (
+                <div
+                  key={`routine-${routine.id}`}
+                  className={`rounded-3xl p-4 sm:p-5 border transition-all duration-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] ${
+                    isDone
+                      ? 'bg-[#161920]/45 border-white/5 opacity-70'
+                      : 'bg-[#161920]/90 backdrop-blur-md border-white/10 hover:border-[#BDD6FF]/35'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleRoutineForDate(routine, todayISO)}
+                      className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
+                        isDone
+                          ? 'bg-[#BDD6FF] border-[#BDD6FF] text-[#0B0D12]'
+                          : 'border-[#4B5563] hover:border-[#BDD6FF]'
+                      }`}
+                      aria-label={isDone ? 'Mark routine incomplete' : 'Mark routine complete'}
+                    >
+                      {isDone && <Check className="w-3 h-3 stroke-[3]" />}
+                    </button>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-[#9CA3AF] mb-1">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#BDD6FF]/15 text-[#BDD6FF] font-semibold">
+                          <Repeat className="w-3 h-3" />
+                          Daily Routine
+                        </span>
+                        <span>{routine.category}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {formatTime12h(routine.startTime)} – {formatTime12h(routine.endTime)}
+                        </span>
+                      </div>
+
+                      <p
+                        className={`text-base font-semibold leading-snug break-words ${
+                          isDone ? 'line-through text-[#6B7280]' : 'text-white'
+                        }`}
+                      >
+                        {routine.title}
+                      </p>
+
+                      {routine.description && (
+                        <p className="text-xs text-[#9CA3AF] mt-1">{routine.description}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </section>

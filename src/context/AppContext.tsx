@@ -28,7 +28,12 @@ import {
   ToastMessage,
   UserSettings,
 } from '../types';
-import { generateId, getNextRecurringDate, getTodayISO } from '../utils/dateUtils';
+import {
+  generateId,
+  getMotivationalThought,
+  getNextRecurringDate,
+  getTodayISO,
+} from '../utils/dateUtils';
 import { playChime } from '../utils/sound';
 
 export type FocusTimerMode = 'focus' | 'shortBreak' | 'longBreak' | 'custom';
@@ -405,16 +410,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (notifiedKeysRef.current.has(key)) continue;
         notifiedKeysRef.current.add(key);
 
+        const thought = getMotivationalThought(task.title.length);
         playChime(settings.soundEnabled);
-        showToast(`Reminder: ${task.title}`, 'info');
+        showToast(`Reminder: ${task.title} — ${thought}`, 'info');
 
         if (
           typeof Notification !== 'undefined' &&
           Notification.permission === 'granted'
         ) {
           try {
-            new Notification('DayFlow Reminder', {
-              body: task.title,
+            new Notification(`DayFlow Reminder: ${task.title}`, {
+              body: thought,
               icon: '/icon.svg',
             });
           } catch {

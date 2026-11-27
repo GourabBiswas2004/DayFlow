@@ -165,6 +165,15 @@ const DAILY_QUOTES = [
   'Stay patient, stay consistent, trust the process.',
   'Energy flows where attention goes.',
   'Make each day your masterpiece.',
+  'Action is the foundational key to all success.',
+  'Don’t watch the clock; do what it does. Keep going.',
+  'Your habits shape your identity every single day.',
+  'Start where you are. Use what you have. Do what you can.',
+  'Little by little, a little becomes a lot.',
+  'Dream big, start small, act now.',
+  'Success is the sum of small efforts repeated day in and day out.',
+  'Take care of your body and mind—they are your greatest tools.',
+  'Show up today, even if it is just for 15 focused minutes.',
 ];
 
 export function getDailyQuote(): string {
@@ -173,6 +182,19 @@ export function getDailyQuote(): string {
   const diff = now.getTime() - start.getTime();
   const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
   return DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
+}
+
+const REMINDER_THOUGHTS = [
+  'You’ve got this—take the first step now.',
+  'Stay present and finish one thing well.',
+  'Small progress today builds unstoppable momentum.',
+  'Breathe, focus, and give this task 100%.',
+  'Your future self will thank you for doing this now.',
+];
+
+export function getMotivationalThought(seed = 0): string {
+  const idx = (new Date().getHours() + seed) % REMINDER_THOUGHTS.length;
+  return REMINDER_THOUGHTS[idx];
 }
 
 export function generateId(): string {
