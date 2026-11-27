@@ -130,10 +130,10 @@ export function QuickTodoBuilder() {
   };
 
   return (
-    <section className="bg-[#1D1F24] border border-[#2A2D35] rounded-3xl p-4 sm:p-5 space-y-3.5">
+    <section className="bg-[#161920]/90 backdrop-blur-md border border-white/10 rounded-3xl p-4 sm:p-5 space-y-3.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#D8FF62]" />
+          <Sparkles className="w-4 h-4 text-[#BDD6FF]" />
           <h2 className="text-sm font-semibold text-white">Quick To-Do</h2>
         </div>
         <span className="text-[11px] text-[#9CA3AF]">
@@ -141,7 +141,6 @@ export function QuickTodoBuilder() {
         </span>
       </div>
 
-      {/* Simple Inline Input */}
       <form onSubmit={handleQuickAdd} className="space-y-2.5">
         <div className="flex gap-2">
           <input
@@ -149,12 +148,12 @@ export function QuickTodoBuilder() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="What do you want to do today?"
-            className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-[#141519] border border-[#2A2D35] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62]"
+            className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-[#0B0D12]/80 border border-white/10 text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#BDD6FF]"
           />
           <button
             type="submit"
             disabled={!title.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#D8FF62] hover:bg-[#C8F24B] disabled:opacity-40 text-[#111214] text-xs font-bold transition-all active:scale-95 shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#BDD6FF] hover:bg-[#A6C8FF] disabled:opacity-40 text-[#0B0D12] text-xs font-bold transition-all active:scale-95 shrink-0"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Add</span>
@@ -165,7 +164,7 @@ export function QuickTodoBuilder() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-1.5 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-[#D1D5DB] focus:outline-none focus:border-[#D8FF62]"
+            className="px-3 py-1.5 rounded-full bg-[#0B0D12]/80 border border-white/10 text-xs text-[#D1D5DB] focus:outline-none focus:border-[#BDD6FF]"
             aria-label="Task category"
           >
             {TASK_CATEGORIES.map((cat) => (
@@ -179,7 +178,7 @@ export function QuickTodoBuilder() {
             <button
               type="button"
               onClick={() => setShowTimeInput(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-[#9CA3AF] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B0D12]/80 border border-white/10 text-xs text-[#9CA3AF] hover:text-white transition-colors"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Set time</span>
@@ -189,14 +188,13 @@ export function QuickTodoBuilder() {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="px-3 py-1 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-white focus:outline-none focus:border-[#D8FF62]"
+              className="px-3 py-1 rounded-full bg-[#0B0D12]/80 border border-white/10 text-xs text-white focus:outline-none focus:border-[#BDD6FF]"
               aria-label="Task time"
             />
           )}
         </div>
       </form>
 
-      {/* 1-Tap Everyday Presets */}
       <div className="flex flex-wrap gap-1.5 pt-1">
         {DAILY_PRESETS.map((preset) => {
           const Icon = preset.icon;
@@ -208,14 +206,14 @@ export function QuickTodoBuilder() {
               onClick={() => handleAddPreset(preset)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all active:scale-95 ${
                 added
-                  ? 'bg-[#D8FF62]/15 border-[#D8FF62]/40 text-[#D8FF62]'
-                  : 'bg-[#141519] border-[#2A2D35] text-[#D1D5DB] hover:border-[#D8FF62] hover:text-white'
+                  ? 'bg-[#BDD6FF]/15 border-[#BDD6FF]/40 text-[#BDD6FF]'
+                  : 'bg-[#0B0D12]/70 border-white/10 text-[#D1D5DB] hover:border-[#BDD6FF] hover:text-white'
               }`}
             >
               {added ? (
-                <Check className="w-3.5 h-3.5 text-[#D8FF62]" />
+                <Check className="w-3.5 h-3.5 text-[#BDD6FF]" />
               ) : (
-                <Icon className="w-3.5 h-3.5 text-[#D6DEFF]" />
+                <Icon className="w-3.5 h-3.5 text-[#BDD6FF]" />
               )}
               <span>{preset.title}</span>
             </button>

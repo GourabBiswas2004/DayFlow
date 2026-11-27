@@ -72,7 +72,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   dailyReviewTime: '20:00',
   pomodoroDuration: 25,
   animationsEnabled: true,
-  accentColor: '#8B7CFF',
+  accentColor: '#BDD6FF',
   notificationsEnabled: true,
   soundEnabled: true,
   onboarded: false,

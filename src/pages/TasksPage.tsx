@@ -120,7 +120,7 @@ export function TasksPage() {
         <button
           type="button"
           onClick={() => openTaskModal()}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#D8FF62] hover:bg-[#C8F24B] text-[#111214] text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#BDD6FF] hover:bg-[#A6C8FF] text-[#0B0D12] text-xs font-semibold transition-colors"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Task</span>
@@ -138,16 +138,16 @@ export function TasksPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
                 isActive
-                  ? 'bg-[#D8FF62] border-[#D8FF62] text-[#111214]'
-                  : 'bg-[#1D1F24] border-[#2A2D35] text-[#D1D5DB] hover:border-[#3A3F4B]'
+                  ? 'bg-[#BDD6FF] border-[#BDD6FF] text-[#0B0D12]'
+                  : 'bg-[#161920]/85 border-white/10 text-[#D1D5DB] hover:border-white/20'
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                   isActive
-                    ? 'bg-[#111214] text-white'
-                    : 'bg-[#141519] text-[#9CA3AF]'
+                    ? 'bg-[#0B0D12] text-white'
+                    : 'bg-[#0B0D12]/60 text-[#9CA3AF]'
                 }`}
               >
                 {String(tab.count).padStart(2, '0')}

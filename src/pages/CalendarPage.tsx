@@ -189,19 +189,19 @@ export function CalendarPage() {
                   key={cell.dateISO}
                   type="button"
                   onClick={() => setSelectedDate(cell.dateISO)}
-                  className={`h-14 sm:h-16 rounded-xl border p-1.5 flex flex-col items-center justify-between transition-all ${
+                  className={`h-14 sm:h-16 rounded-2xl border p-1.5 flex flex-col items-center justify-between transition-all ${
                     isSelected
-                      ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-white'
+                      ? 'bg-[#BDD6FF] border-[#BDD6FF] text-[#0B0D12]'
                       : isToday
-                        ? 'bg-[#101114] border-[var(--accent)]/50 text-white'
+                        ? 'bg-[#161920] border-[#BDD6FF]/60 text-white'
                         : cell.inMonth
-                          ? 'bg-[#101114]/60 border-[#292C34]/70 text-[#D1D5DB] hover:border-[#3A3F4B]'
+                          ? 'bg-[#161920]/70 border-white/10 text-[#D1D5DB] hover:border-white/20'
                           : 'bg-transparent border-transparent text-[#4B5563]'
                   }`}
                 >
                   <span
-                    className={`text-xs font-medium w-6 h-6 rounded-full flex items-center justify-center ${
-                      isToday ? 'bg-[var(--accent)] text-white' : ''
+                    className={`text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center ${
+                      isToday && !isSelected ? 'bg-[#BDD6FF] text-[#0B0D12]' : ''
                     }`}
                   >
                     {cell.day}

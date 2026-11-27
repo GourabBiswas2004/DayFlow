@@ -5,16 +5,14 @@
 @import "@fontsource/inter/700.css";
 
 :root {
-  --accent: #D8FF62;
-  --accent-hover: #C8F24B;
-  --accent-ink: #111214;
-  --accent-soft: rgba(216, 255, 98, 0.14);
-  --lavender: #D6DEFF;
-  --cobalt: #3B5BFF;
-  --bg-base: #111214;
-  --bg-card: #1D1F24;
-  --bg-elevated: #252830;
-  --border-subtle: #2A2D35;
+  --accent: #BDD6FF;
+  --accent-hover: #A6C8FF;
+  --accent-ink: #0B0D12;
+  --accent-soft: rgba(189, 214, 255, 0.14);
+  --bg-base: #0B0D12;
+  --bg-card: #161920;
+  --bg-elevated: #1D212B;
+  --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
@@ -34,28 +32,17 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2A2D35;
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3B3F4A;
+    background: rgba(255, 255, 255, 0.22);
   }
 
   input[type="date"],
   input[type="time"] {
     color-scheme: dark;
   }
-}
-
-.striped-track {
-  background-color: #141519;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.05) 0px,
-    rgba(255, 255, 255, 0.05) 3px,
-    transparent 3px,
-    transparent 8px
-  );
 }
 
 @keyframes fadeIn {
@@ -126,50 +113,34 @@
 
 @keyframes ambientFloatOne {
   0% {
-    transform: translate3d(-4%, -3%, 0) scale(1);
+    transform: translate3d(-3%, -2%, 0) scale(1);
   }
   50% {
-    transform: translate3d(5%, 4%, 0) scale(1.06);
+    transform: translate3d(4%, 3%, 0) scale(1.05);
   }
   100% {
-    transform: translate3d(-2%, 6%, 0) scale(0.98);
+    transform: translate3d(-2%, 4%, 0) scale(0.98);
   }
 }
 
 @keyframes ambientFloatTwo {
   0% {
-    transform: translate3d(4%, 4%, 0) scale(1);
+    transform: translate3d(3%, 3%, 0) scale(1);
   }
   50% {
-    transform: translate3d(-5%, -3%, 0) scale(1.08);
+    transform: translate3d(-4%, -2%, 0) scale(1.06);
   }
   100% {
-    transform: translate3d(3%, -5%, 0) scale(0.97);
-  }
-}
-
-@keyframes ambientFloatThree {
-  0% {
-    transform: translate3d(-3%, 4%, 0) scale(0.96);
-  }
-  50% {
-    transform: translate3d(4%, -4%, 0) scale(1.07);
-  }
-  100% {
-    transform: translate3d(-2%, -2%, 0) scale(1);
+    transform: translate3d(2%, -3%, 0) scale(0.98);
   }
 }
 
 .ambient-orb-1 {
-  animation: ambientFloatOne 20s ease-in-out infinite alternate;
+  animation: ambientFloatOne 22s ease-in-out infinite alternate;
 }
 
 .ambient-orb-2 {
-  animation: ambientFloatTwo 25s ease-in-out infinite alternate;
-}
-
-.ambient-orb-3 {
-  animation: ambientFloatThree 28s ease-in-out infinite alternate;
+  animation: ambientFloatTwo 26s ease-in-out infinite alternate;
 }
 
 .animate-fade-in {
@@ -208,8 +179,7 @@
   .splash-letter,
   .splash-tagline,
   .ambient-orb-1,
-  .ambient-orb-2,
-  .ambient-orb-3 {
+  .ambient-orb-2 {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

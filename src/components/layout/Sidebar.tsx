@@ -48,7 +48,7 @@ export function Sidebar() {
   const pendingCount = tasks.filter((t) => !t.completed).length;
 
   return (
-    <aside className="hidden md:flex md:flex-col md:w-64 lg:w-68 shrink-0 bg-[#14161B]/80 backdrop-blur-xl border-r border-[#292C34] h-screen sticky top-0 select-none">
+    <aside className="hidden md:flex md:flex-col md:w-64 lg:w-68 shrink-0 bg-[#11141B]/85 backdrop-blur-xl border-r border-white/10 h-screen sticky top-0 select-none">
       {/* Brand Header */}
       <div className="px-5 pt-6 pb-4 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-[#191B21] border border-[#292C34] flex items-center justify-center shadow-sm">
@@ -82,7 +82,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => openTaskModal()}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#D8FF62] hover:bg-[#C8F24B] text-[#111214] text-sm font-semibold shadow-lg shadow-black/20 transition-all active:scale-[0.98]"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#BDD6FF] hover:bg-[#A6C8FF] text-[#0B0D12] text-sm font-semibold shadow-lg shadow-black/20 transition-all active:scale-[0.98]"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Task</span>
