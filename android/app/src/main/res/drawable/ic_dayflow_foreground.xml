@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle inner card circle -->
+    <path
+        android:fillColor="#191B21"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z" />
+
+    <!-- Subtle track ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#292C34"
+        android:strokeWidth="5"
+        android:pathData="M54,31 A23,23 0 1,1 53.99,31 Z" />
+
+    <!-- DayFlow Violet Progress Arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#8B7CFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,31 A23,23 0 1,1 31,54" />
+
+    <!-- DayFlow Green Checkmark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M43,54 L50,61 L66,45" />
+</vector>
