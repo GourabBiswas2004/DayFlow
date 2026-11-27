@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { Priority, Task, TASK_CATEGORIES } from '../types';
 import { getTodayISO } from '../utils/dateUtils';
 import { TaskCard } from '../components/tasks/TaskCard';
+import { QuickTodoBuilder } from '../components/tasks/QuickTodoBuilder';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 
@@ -108,6 +109,9 @@ export function TasksPage() {
           <span>New Task</span>
         </button>
       </div>
+
+      {/* Quick To-Do List Builder */}
+      <QuickTodoBuilder />
 
       {/* Category Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1">

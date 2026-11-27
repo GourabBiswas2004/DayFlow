@@ -46,7 +46,7 @@ export function Sidebar() {
   const pendingCount = tasks.filter((t) => !t.completed).length;
 
   return (
-    <aside className="hidden md:flex md:flex-col md:w-64 lg:w-68 shrink-0 bg-[#14161B] border-r border-[#292C34] h-screen sticky top-0 select-none">
+    <aside className="hidden md:flex md:flex-col md:w-64 lg:w-68 shrink-0 bg-[#14161B]/80 backdrop-blur-xl border-r border-[#292C34] h-screen sticky top-0 select-none">
       {/* Brand Header */}
       <div className="px-5 pt-6 pb-4 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-[#191B21] border border-[#292C34] flex items-center justify-center shadow-sm">

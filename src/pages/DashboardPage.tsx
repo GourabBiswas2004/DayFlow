@@ -34,6 +34,7 @@ import {
 } from '../utils/productivity';
 import { CircularProgress } from '../components/ui/CircularProgress';
 import { TaskCard } from '../components/tasks/TaskCard';
+import { QuickTodoBuilder } from '../components/tasks/QuickTodoBuilder';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { Modal } from '../components/ui/Modal';
@@ -488,6 +489,9 @@ export function DashboardPage() {
           </div>
         </div>
       </section>
+
+      {/* Quick To-Do List Builder */}
+      <QuickTodoBuilder />
 
       {/* Today's Tasks Section */}
       <section className="space-y-4">

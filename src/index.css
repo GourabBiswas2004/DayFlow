@@ -134,12 +134,28 @@
   }
 }
 
+@keyframes ambientFloatThree {
+  0% {
+    transform: translate3d(-3%, 4%, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(4%, -4%, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+}
+
 .ambient-orb-1 {
-  animation: ambientFloatOne 24s ease-in-out infinite alternate;
+  animation: ambientFloatOne 20s ease-in-out infinite alternate;
 }
 
 .ambient-orb-2 {
-  animation: ambientFloatTwo 30s ease-in-out infinite alternate;
+  animation: ambientFloatTwo 25s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  animation: ambientFloatThree 28s ease-in-out infinite alternate;
 }
 
 .animate-fade-in {
@@ -178,7 +194,8 @@
   .splash-letter,
   .splash-tagline,
   .ambient-orb-1,
-  .ambient-orb-2 {
+  .ambient-orb-2,
+  .ambient-orb-3 {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
