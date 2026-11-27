@@ -141,6 +141,8 @@ export interface BackupSnapshot {
 export interface UserSettings {
   id: 'settings';
   userName: string;
+  age?: number;
+  profession?: string;
   wakeUpTime: string;
   sleepTime: string;
   workStartTime: string;

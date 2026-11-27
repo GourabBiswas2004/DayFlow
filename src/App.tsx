@@ -39,10 +39,11 @@ function DayFlowShell() {
 
   if (!settings.onboarded) {
     return (
-      <>
+      <div className="relative min-h-screen bg-[#0D0F14]">
+        <AmbientBackground />
         <WelcomeScreen />
         <ToastContainer />
-      </>
+      </div>
     );
   }
 

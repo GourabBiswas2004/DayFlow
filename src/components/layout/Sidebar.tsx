@@ -145,9 +145,8 @@ export function Sidebar() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-white truncate">{settings.userName}</p>
-            <p className="text-[11px] text-emerald-400 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-              Offline Ready
+            <p className="text-[11px] text-[#9CA3AF] truncate">
+              {settings.profession ? settings.profession : 'Offline Ready'}
             </p>
           </div>
         </button>

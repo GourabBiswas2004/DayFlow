@@ -28,6 +28,8 @@ export function SettingsPage() {
   } = useApp();
 
   const [userName, setUserName] = useState(settings.userName);
+  const [age, setAge] = useState(settings.age ? String(settings.age) : '');
+  const [profession, setProfession] = useState(settings.profession ?? '');
   const [wakeUpTime, setWakeUpTime] = useState(settings.wakeUpTime);
   const [sleepTime, setSleepTime] = useState(settings.sleepTime);
   const [workStartTime, setWorkStartTime] = useState(settings.workStartTime);
@@ -47,6 +49,8 @@ export function SettingsPage() {
 
   useEffect(() => {
     setUserName(settings.userName);
+    setAge(settings.age ? String(settings.age) : '');
+    setProfession(settings.profession ?? '');
     setWakeUpTime(settings.wakeUpTime);
     setSleepTime(settings.sleepTime);
     setWorkStartTime(settings.workStartTime);
@@ -89,6 +93,8 @@ export function SettingsPage() {
     }
     await updateSettings({
       userName: userName.trim(),
+      age: age.trim() ? Number(age) : undefined,
+      profession: profession.trim() || undefined,
       wakeUpTime,
       sleepTime,
       workStartTime,
@@ -167,16 +173,44 @@ export function SettingsPage() {
           <h2>Profile & Daily Schedule</h2>
         </div>
 
-        <div>
-          <label className="block text-xs font-medium text-[#9CA3AF] mb-1.5">
-            Display Name
-          </label>
-          <input
-            type="text"
-            value={userName}
-            onChange={(e) => setUserName(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#101114] border border-[#292C34] text-sm text-white focus:outline-none focus:border-[var(--accent)]"
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs font-medium text-[#9CA3AF] mb-1.5">
+              Display Name
+            </label>
+            <input
+              type="text"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#101114] border border-[#292C34] text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#9CA3AF] mb-1.5">
+              Age
+            </label>
+            <input
+              type="number"
+              min={5}
+              max={120}
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              placeholder="Optional"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#101114] border border-[#292C34] text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#9CA3AF] mb-1.5">
+              Profession
+            </label>
+            <input
+              type="text"
+              value={profession}
+              onChange={(e) => setProfession(e.target.value)}
+              placeholder="e.g., Student, Developer"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#101114] border border-[#292C34] text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

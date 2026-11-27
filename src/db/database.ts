@@ -63,6 +63,8 @@ export const db = new DayFlowDatabase();
 export const DEFAULT_SETTINGS: UserSettings = {
   id: 'settings',
   userName: 'Friend',
+  age: undefined,
+  profession: '',
   wakeUpTime: '06:30',
   sleepTime: '22:30',
   workStartTime: '09:00',
