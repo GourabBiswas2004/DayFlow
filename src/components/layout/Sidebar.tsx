@@ -1,16 +1,10 @@
 import {
   LayoutDashboard,
   CheckSquare,
-  LayoutGrid,
   Clock,
   Flame,
-  Target,
-  BookOpen,
   CalendarDays,
   Timer,
-  BarChart3,
-  ClipboardCheck,
-  Award,
   Settings,
   Plus,
   Zap,
@@ -20,19 +14,13 @@ import { useApp } from '../../context/AppContext';
 import { NavPage } from '../../types';
 
 export const NAV_ITEMS: { id: NavPage; label: string; icon: typeof LayoutDashboard }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Today', icon: LayoutDashboard },
   { id: 'tasks', label: 'My Tasks', icon: CheckSquare },
-  { id: 'matrix', label: 'Eisenhower Matrix', icon: LayoutGrid },
   { id: 'routine', label: 'Daily Routine', icon: Clock },
   { id: 'habits', label: 'Habits', icon: Flame },
-  { id: 'goals', label: 'Long-Term Goals', icon: Target },
-  { id: 'journal', label: 'Daily Journal', icon: BookOpen },
   { id: 'calendar', label: 'Calendar', icon: CalendarDays },
   { id: 'focus', label: 'Focus Timer', icon: Timer },
-  { id: 'stats', label: 'Statistics', icon: BarChart3 },
-  { id: 'review', label: 'Weekly Review', icon: ClipboardCheck },
-  { id: 'achievements', label: 'Achievements', icon: Award },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'settings', label: 'Profile & Settings', icon: Settings },
 ];
 
 export function Sidebar() {
@@ -113,20 +101,24 @@ export function Sidebar() {
               key={item.id}
               type="button"
               onClick={() => setActivePage(item.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-[var(--accent-soft)] text-white border border-[var(--accent)]/30'
-                  : 'text-[#9CA3AF] hover:text-white hover:bg-[#191B21] border border-transparent'
+                  ? 'bg-[#BDD6FF] text-[#0B0D12] font-semibold shadow'
+                  : 'text-[#9CA3AF] hover:text-white hover:bg-white/5'
               }`}
             >
               <span className="flex items-center gap-3">
                 <Icon
-                  className={`w-4 h-4 ${isActive ? 'text-[var(--accent)]' : 'text-[#6B7280]'}`}
+                  className={`w-4 h-4 ${isActive ? 'text-[#0B0D12]' : 'text-[#6B7280]'}`}
                 />
                 <span>{item.label}</span>
               </span>
               {item.id === 'tasks' && pendingCount > 0 && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#292C34] text-[#D1D5DB]">
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${
+                    isActive ? 'bg-[#0B0D12] text-white' : 'bg-white/10 text-[#D1D5DB]'
+                  }`}
+                >
                   {pendingCount}
                 </span>
               )}
@@ -142,8 +134,16 @@ export function Sidebar() {
           onClick={() => setActivePage('settings')}
           className="flex-1 min-w-0 flex items-center gap-3 p-2 rounded-xl hover:bg-[#191B21] transition-colors text-left"
         >
-          <div className="w-8 h-8 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/40 flex items-center justify-center text-xs font-semibold text-[var(--accent)] uppercase shrink-0">
-            {settings.userName.slice(0, 2) || 'DF'}
+          <div className="w-8 h-8 rounded-full bg-[#BDD6FF] text-[#0B0D12] flex items-center justify-center text-xs font-bold uppercase shrink-0 overflow-hidden">
+            {settings.avatarDataUrl ? (
+              <img
+                src={settings.avatarDataUrl}
+                alt={settings.userName}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              settings.userName.slice(0, 2) || 'DF'
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-white truncate">{settings.userName}</p>

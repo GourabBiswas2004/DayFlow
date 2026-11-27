@@ -107,7 +107,7 @@ export function FocusPage() {
         {/* Main Timer Card */}
         <div className="lg:col-span-7 bg-[#191B21] border border-[#292C34] rounded-3xl p-6 sm:p-8 flex flex-col items-center">
           {/* Mode Switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-[#101114] border border-[#292C34] rounded-2xl p-1.5 mb-6">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-[#0B0D12]/70 border border-white/10 rounded-full p-1.5 mb-8">
             {(Object.keys(modeMeta) as FocusTimerMode[]).map((key) => {
               const cfg = modeMeta[key];
               const isActive = focusMode === key;
@@ -116,9 +116,9 @@ export function FocusPage() {
                   key={key}
                   type="button"
                   onClick={() => switchFocusMode(key)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all ${
+                  className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[var(--accent)] text-white shadow'
+                      ? 'bg-[#BDD6FF] text-[#0B0D12] shadow'
                       : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
@@ -164,7 +164,7 @@ export function FocusPage() {
             <button
               type="button"
               onClick={focusIsRunning ? pauseFocusTimer : startFocusTimer}
-              className="flex items-center gap-2 px-7 py-3 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm shadow-lg transition-all active:scale-95"
+              className="flex items-center gap-2 px-7 py-3 rounded-full bg-[#BDD6FF] hover:bg-[#A6C8FF] text-[#0B0D12] font-semibold text-sm shadow-lg transition-all active:scale-95"
             >
               {focusIsRunning ? (
                 <Pause className="w-4 h-4" />

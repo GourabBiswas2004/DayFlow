@@ -115,10 +115,18 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={() => setActivePage('settings')}
-            className="w-11 h-11 rounded-full bg-[#BDD6FF] text-[#0B0D12] font-bold text-sm flex items-center justify-center shrink-0 shadow"
+            className="w-11 h-11 rounded-full bg-[#BDD6FF] text-[#0B0D12] font-bold text-sm flex items-center justify-center shrink-0 shadow overflow-hidden"
             aria-label="Open profile settings"
           >
-            {settings.userName.slice(0, 2).toUpperCase() || 'DF'}
+            {settings.avatarDataUrl ? (
+              <img
+                src={settings.avatarDataUrl}
+                alt={settings.userName}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              settings.userName.slice(0, 2).toUpperCase() || 'DF'
+            )}
           </button>
           <div className="min-w-0">
             <h1 className="text-base sm:text-lg font-semibold text-white truncate">

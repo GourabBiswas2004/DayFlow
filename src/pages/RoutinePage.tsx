@@ -145,13 +145,13 @@ export function RoutinePage() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center bg-[#191B21] border border-[#292C34] rounded-xl p-1">
+          <div className="flex items-center bg-[#161920]/90 border border-white/10 rounded-full p-1">
             <button
               type="button"
               onClick={() => setViewMode('today')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 viewMode === 'today'
-                  ? 'bg-[var(--accent-soft)] text-white'
+                  ? 'bg-[#BDD6FF] text-[#0B0D12]'
                   : 'text-[#9CA3AF] hover:text-white'
               }`}
             >
@@ -160,9 +160,9 @@ export function RoutinePage() {
             <button
               type="button"
               onClick={() => setViewMode('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 viewMode === 'all'
-                  ? 'bg-[var(--accent-soft)] text-white'
+                  ? 'bg-[#BDD6FF] text-[#0B0D12]'
                   : 'text-[#9CA3AF] hover:text-white'
               }`}
             >
@@ -173,9 +173,9 @@ export function RoutinePage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BDD6FF] hover:bg-[#A6C8FF] text-[#0B0D12] text-xs font-semibold transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Add Activity</span>
           </button>
         </div>

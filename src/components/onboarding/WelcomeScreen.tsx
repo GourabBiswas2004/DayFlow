@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
-import { ArrowRight, User, Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import {
+  ArrowRight,
+  User,
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  Camera,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seedSampleData } from '../../db/database';
+import { resizeImageToDataURL } from '../../utils/imageUtils';
 
 const PROFESSION_SUGGESTIONS = [
   'Student',
@@ -16,10 +24,26 @@ export function WelcomeScreen() {
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
   const [profession, setProfession] = useState('');
+  const [avatarDataUrl, setAvatarDataUrl] = useState<string | undefined>(undefined);
   const [wakeUpTime, setWakeUpTime] = useState('06:30');
   const [includeSamples, setIncludeSamples] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePhotoPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToDataURL(file, 256);
+      setAvatarDataUrl(dataUrl);
+    } catch {
+      showToast('Could not load image', 'error');
+    } finally {
+      e.target.value = '';
+    }
+  };
 
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +53,10 @@ export function WelcomeScreen() {
       return;
     }
     const parsedAge = age.trim() ? Number(age) : undefined;
-    if (parsedAge !== undefined && (Number.isNaN(parsedAge) || parsedAge < 5 || parsedAge > 120)) {
+    if (
+      parsedAge !== undefined &&
+      (Number.isNaN(parsedAge) || parsedAge < 5 || parsedAge > 120)
+    ) {
       setError('Please enter a valid age between 5 and 120.');
       return;
     }
@@ -44,6 +71,7 @@ export function WelcomeScreen() {
         userName: name.trim(),
         age: parsedAge,
         profession: profession.trim() || undefined,
+        avatarDataUrl,
         wakeUpTime,
         onboarded: true,
       });
@@ -56,38 +84,46 @@ export function WelcomeScreen() {
   return (
     <div className="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md bg-[#161920]/90 backdrop-blur-xl border border-white/10 rounded-[28px] p-6 sm:p-8 shadow-2xl animate-scale-in">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-2xl bg-[#0B0D12] border border-white/10 flex items-center justify-center">
-            <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
-              <circle cx="18" cy="18" r="11" stroke="rgba(255,255,255,0.14)" strokeWidth="3" />
-              <path
-                d="M18 7 A11 11 0 1 1 8.5 23.5"
-                stroke="#BDD6FF"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <path
-                d="M13.5 18.2 L16.6 21.3 L23.2 14.5"
-                stroke="#FFFFFF"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+        <div className="flex items-center justify-between mb-5">
           <div>
             <span className="text-base font-bold text-white tracking-tight block leading-none">
               DayFlow
             </span>
             <span className="text-xs text-[#9CA3AF]">Daily Productivity & Routine</span>
           </div>
+
+          {/* Clickable Profile Photo Picker */}
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="relative w-14 h-14 rounded-full bg-[#0B0D12] border border-white/15 flex items-center justify-center overflow-hidden group hover:border-[#BDD6FF] transition-colors"
+            title="Add profile photo"
+            aria-label="Upload profile photo"
+          >
+            {avatarDataUrl ? (
+              <img
+                src={avatarDataUrl}
+                alt="Profile preview"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Camera className="w-5 h-5 text-[#BDD6FF]" />
+            )}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handlePhotoPick}
+            className="hidden"
+          />
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
           Make Every Day Count.
         </h1>
         <p className="text-[#9CA3AF] mt-2 text-sm leading-relaxed">
-          Set up your profile to organize your daily tasks and routine.
+          Set up your profile to personalize your daily tasks and routine.
         </p>
 
         <form onSubmit={handleStart} className="mt-6 space-y-3.5">

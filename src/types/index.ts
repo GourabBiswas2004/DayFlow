@@ -143,6 +143,7 @@ export interface UserSettings {
   userName: string;
   age?: number;
   profession?: string;
+  avatarDataUrl?: string;
   wakeUpTime: string;
   sleepTime: string;
   workStartTime: string;
