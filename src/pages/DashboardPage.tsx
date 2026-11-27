@@ -12,7 +12,6 @@ import {
   Flame,
   Wand2,
   MoonStar,
-  Check,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { addDailyEssentialTasks } from '../db/database';
@@ -348,145 +347,87 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Your Day at a Glance */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9CA3AF]">
-            Your Day at a Glance
-          </h2>
-          <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
-            Free Time: {formatDurationMinutes(freeMinutes)}
-          </span>
+      {/* Your Day at a Glance (Simplified & Clean) */}
+      <section className="bg-[#191B21]/85 backdrop-blur-md border border-[#292C34] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row items-center gap-6">
+          <CircularProgress percentage={percentage} size={108} strokeWidth={9}>
+            <span className="text-2xl font-bold text-white">{percentage}%</span>
+            <span className="text-[11px] text-[#9CA3AF]">Done</span>
+          </CircularProgress>
+
+          <div className="flex-1 w-full text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+              <h2 className="text-lg font-semibold text-white">
+                Today’s Progress
+              </h2>
+              <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-lg">
+                Free Time: {formatDurationMinutes(freeMinutes)}
+              </span>
+            </div>
+
+            <p className="text-sm text-[#9CA3AF] mt-1">
+              {totalCount === 0
+                ? 'Add your first task below to start your day.'
+                : percentage === 100
+                  ? 'All tasks completed! Great job today.'
+                  : `Productivity Score: ${productivityScore}/100 · ${remainingCount} task${remainingCount === 1 ? '' : 's'} left`}
+            </p>
+
+            <div className="w-full h-2 bg-[#101114] rounded-full overflow-hidden mt-3.5 border border-[#292C34]">
+              <div
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${percentage}%`,
+                  backgroundColor: percentage === 100 ? '#22C55E' : 'var(--accent)',
+                }}
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 mt-4">
+              <div className="p-2.5 rounded-xl bg-[#101114]/80 border border-[#292C34]">
+                <p className="text-[11px] text-[#9CA3AF]">Completed</p>
+                <p className="text-base font-bold text-emerald-400">
+                  {completedCount}
+                </p>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#101114]/80 border border-[#292C34]">
+                <p className="text-[11px] text-[#9CA3AF]">Pending</p>
+                <p className="text-base font-bold text-[var(--accent)]">
+                  {remainingCount}
+                </p>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#101114]/80 border border-[#292C34]">
+                <p className="text-[11px] text-[#9CA3AF]">Habits</p>
+                <p className="text-base font-bold text-amber-400">
+                  {habitsCompletedToday}/{habits.length}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Circular Progress & Productivity Score */}
-          <div className="lg:col-span-7 bg-[#191B21] border border-[#292C34] rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              <CircularProgress percentage={percentage} size={118} strokeWidth={10}>
-                <span className="text-2xl font-bold text-white">{percentage}%</span>
-                <span className="text-[11px] text-[#9CA3AF]">Tasks</span>
-              </CircularProgress>
-
-              <div className="flex-1 w-full text-center sm:text-left">
-                <div className="flex items-center justify-center sm:justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-white">
-                    Productivity Score: {productivityScore}
-                  </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">
-                    {productivityScore >= 80
-                      ? 'Peak Flow'
-                      : productivityScore >= 50
-                        ? 'Steady'
-                        : 'Building'}
-                  </span>
-                </div>
-                <p className="text-sm text-[#9CA3AF] mt-0.5">
-                  {totalCount === 0
-                    ? 'Add tasks to start tracking your day.'
-                    : percentage === 100
-                      ? 'All tasks completed! Amazing work today.'
-                      : `Your day is ${percentage}% complete. Keep going!`}
-                </p>
-
-                <div className="w-full h-2 bg-[#101114] rounded-full overflow-hidden mt-3.5 border border-[#292C34]">
-                  <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{
-                      width: `${percentage}%`,
-                      backgroundColor: percentage === 100 ? '#22C55E' : 'var(--accent)',
-                    }}
-                  />
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5 mt-4">
-                  <div className="p-2.5 rounded-xl bg-[#101114] border border-[#292C34]">
-                    <p className="text-[11px] text-[#9CA3AF]">Completed</p>
-                    <p className="text-base font-bold text-emerald-400">
-                      {completedCount}
-                    </p>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-[#101114] border border-[#292C34]">
-                    <p className="text-[11px] text-[#9CA3AF]">Pending</p>
-                    <p className="text-base font-bold text-[var(--accent)]">
-                      {remainingCount}
-                    </p>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-[#101114] border border-[#292C34]">
-                    <p className="text-[11px] text-[#9CA3AF]">Habits</p>
-                    <p className="text-base font-bold text-amber-400">
-                      {habitsCompletedToday}/{habits.length}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Today's Routine & Upcoming Preview */}
-          <div className="lg:col-span-5 bg-[#191B21] border border-[#292C34] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[var(--accent)]" />
-                Today’s Routine Timeline
-              </h3>
-              <button
-                type="button"
-                onClick={() => setActivePage('routine')}
-                className="text-xs text-[var(--accent)] hover:underline"
-              >
-                View all
-              </button>
-            </div>
-
-            {todayRoutines.length === 0 ? (
-              <p className="text-xs text-[#6B7280] py-2">
-                No routine blocks scheduled for today.
-              </p>
-            ) : (
-              <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                {todayRoutines.slice(0, 5).map((r) => {
-                  const done = r.completedDates.includes(todayISO);
-                  return (
-                    <div
-                      key={r.id}
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#101114] border border-[#292C34] text-xs"
-                    >
-                      <span
-                        className={`truncate flex items-center gap-2 ${
-                          done ? 'line-through text-[#6B7280]' : 'text-white'
-                        }`}
-                      >
-                        <Check
-                          className={`w-3 h-3 shrink-0 ${
-                            done ? 'text-emerald-400' : 'text-[#4B5563]'
-                          }`}
-                        />
-                        {r.title}
-                      </span>
-                      <span className="text-[#9CA3AF] shrink-0">
-                        {formatTime12h(r.startTime)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="pt-2 border-t border-[#292C34] flex items-center justify-between text-xs">
-              <span className="text-[#9CA3AF] flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-amber-400" />
-                Upcoming: {upcomingTasks.length} scheduled
-              </span>
-              <button
-                type="button"
-                onClick={() => openTaskModal({ dueDate: todayISO })}
-                className="text-[var(--accent)] font-medium hover:underline"
-              >
-                + Quick Add Task
-              </button>
-            </div>
-          </div>
+        {/* Compact 1-Line Next Routine & Upcoming Summary */}
+        <div className="pt-3 border-t border-[#292C34] flex flex-wrap items-center justify-between gap-2 text-xs text-[#9CA3AF]">
+          <button
+            type="button"
+            onClick={() => setActivePage('routine')}
+            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+          >
+            <Clock className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span>
+              {todayRoutines[0]
+                ? `Routine: ${todayRoutines[0].title} (${formatTime12h(todayRoutines[0].startTime)})`
+                : 'View Daily Routine'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePage('tasks')}
+            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+          >
+            <Flame className="w-3.5 h-3.5 text-amber-400" />
+            <span>{upcomingTasks.length} upcoming tasks</span>
+          </button>
         </div>
       </section>
 

@@ -81,7 +81,7 @@ export function WelcomeScreen() {
             <span className="text-lg font-bold text-white tracking-tight block leading-none">
               DayFlow
             </span>
-            <span className="text-xs text-[#9CA3AF]">Personal Profile · 100% Offline</span>
+            <span className="text-xs text-[#9CA3AF]">Personal Daily Routine & To-Do</span>
           </div>
         </div>
 

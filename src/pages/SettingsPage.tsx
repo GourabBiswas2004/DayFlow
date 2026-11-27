@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  WifiOff,
   CheckCircle2,
   Download,
   Upload,
@@ -40,7 +39,6 @@ export function SettingsPage() {
   const [snapshotToRestore, setSnapshotToRestore] = useState<BackupSnapshot | null>(
     null
   );
-  const [swReady, setSwReady] = useState(false);
   const [notifPerm, setNotifPerm] = useState<NotificationPermission | 'unsupported'>(
     typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
   );
@@ -58,14 +56,6 @@ export function SettingsPage() {
     setDailyReviewTime(settings.dailyReviewTime);
     setPomodoroDuration(settings.pomodoroDuration);
   }, [settings]);
-
-  useEffect(() => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.ready
-        .then(() => setSwReady(true))
-        .catch(() => setSwReady(false));
-    }
-  }, []);
 
   const requestNotificationPermission = async () => {
     if (typeof Notification === 'undefined') {
@@ -149,17 +139,13 @@ export function SettingsPage() {
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Settings</h1>
           <p className="text-sm text-[#9CA3AF] mt-0.5">
-            Personalize DayFlow, notifications, and local data protection
+            Personalize DayFlow, notifications, and your backups
           </p>
         </div>
 
         <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium self-start">
-          {swReady ? (
-            <CheckCircle2 className="w-4 h-4" />
-          ) : (
-            <WifiOff className="w-4 h-4" />
-          )}
-          <span>Offline Ready</span>
+          <CheckCircle2 className="w-4 h-4" />
+          <span>Synced & Ready</span>
         </div>
       </div>
 
@@ -374,10 +360,8 @@ export function SettingsPage() {
           <div className="p-3 rounded-xl bg-[#101114] border border-[#292C34] flex items-start gap-2.5 text-xs text-[#9CA3AF]">
             <Info className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
             <p>
-              <strong>Platform Note:</strong> Because DayFlow runs 100% offline with no
-              external push server, scheduled notifications fire reliably while the app or
-              installed PWA window is open. Completely closed browser tabs cannot wake up
-              on all operating systems without a cloud push service.
+              <strong>Note:</strong> Scheduled task notifications appear when browser
+              notification permission is granted and DayFlow is open.
             </p>
           </div>
 
@@ -416,8 +400,8 @@ export function SettingsPage() {
           <h2>Data Protection & Recovery</h2>
         </div>
         <p className="text-xs text-[#9CA3AF]">
-          All tasks, routines, habits, goals, journals, and focus sessions are stored
-          locally in IndexedDB. Create local recovery snapshots or export JSON backups.
+          Create recovery snapshots or export/import JSON backups of your tasks, routines,
+          habits, goals, and journal entries anytime.
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -503,7 +487,7 @@ export function SettingsPage() {
 
       {/* App Version */}
       <div className="flex items-center justify-between px-2 text-xs text-[#6B7280]">
-        <span>DayFlow – Offline-First Productivity Assistant</span>
+        <span>DayFlow – Smart Daily Routine & To-Do Manager</span>
         <span>Version 2.0.0</span>
       </div>
 

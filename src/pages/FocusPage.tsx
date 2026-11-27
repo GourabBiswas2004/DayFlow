@@ -99,7 +99,7 @@ export function FocusPage() {
           Focus Mode · Pomodoro 2.0
         </h1>
         <p className="text-sm text-[#9CA3AF] mt-0.5">
-          Distraction-free timer that keeps running accurately across pages and tab switches
+          Distraction-free Pomodoro timer that keeps running as you use the app
         </p>
       </div>
 

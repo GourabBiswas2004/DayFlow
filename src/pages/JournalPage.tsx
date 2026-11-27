@@ -60,7 +60,7 @@ export function JournalPage() {
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Daily Journal</h1>
           <p className="text-sm text-[#9CA3AF] mt-0.5">
-            Private, 100% local reflections, mood tracking, and daily notes
+            Private daily reflections, mood tracking, and personal notes
           </p>
         </div>
         <input

@@ -148,7 +148,7 @@ export function Sidebar() {
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-white truncate">{settings.userName}</p>
             <p className="text-[11px] text-[#9CA3AF] truncate">
-              {settings.profession ? settings.profession : 'Offline Ready'}
+              {settings.profession ? settings.profession : 'Personal Space'}
             </p>
           </div>
         </button>

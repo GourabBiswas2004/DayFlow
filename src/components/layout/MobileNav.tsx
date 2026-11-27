@@ -6,7 +6,6 @@ import {
   Flame,
   Menu,
   X,
-  Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NAV_ITEMS } from './Sidebar';
@@ -20,7 +19,7 @@ const PRIMARY_MOBILE_NAV: { id: NavPage; label: string; icon: typeof LayoutDashb
 ];
 
 export function MobileNav() {
-  const { activePage, setActivePage, setQuickCaptureOpen } = useApp();
+  const { activePage, setActivePage } = useApp();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const isSecondaryActive = !['dashboard', 'tasks', 'routine', 'habits'].includes(
@@ -67,17 +66,6 @@ export function MobileNav() {
           <span>More</span>
         </button>
       </nav>
-
-      {/* Global Quick Capture Floating Action Button (Desktop & Mobile) */}
-      <button
-        type="button"
-        onClick={() => setQuickCaptureOpen(true)}
-        className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-30 w-12 h-12 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shadow-xl flex items-center justify-center active:scale-95 transition-transform"
-        title="Quick Capture (Ctrl+K)"
-        aria-label="Quick capture task"
-      >
-        <Zap className="w-5 h-5" />
-      </button>
 
       {/* Slide-up Navigation Drawer */}
       {drawerOpen && (
