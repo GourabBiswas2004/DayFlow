@@ -82,9 +82,9 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => openTaskModal()}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium shadow-lg shadow-black/20 transition-all active:scale-[0.98]"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#D8FF62] hover:bg-[#C8F24B] text-[#111214] text-sm font-semibold shadow-lg shadow-black/20 transition-all active:scale-[0.98]"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Task</span>
         </button>
 

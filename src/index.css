@@ -5,13 +5,16 @@
 @import "@fontsource/inter/700.css";
 
 :root {
-  --accent: #8B7CFF;
-  --accent-hover: #7A69F0;
-  --accent-soft: rgba(139, 124, 255, 0.14);
-  --bg-base: #101114;
-  --bg-card: #191B21;
-  --bg-elevated: #20232B;
-  --border-subtle: #292C34;
+  --accent: #D8FF62;
+  --accent-hover: #C8F24B;
+  --accent-ink: #111214;
+  --accent-soft: rgba(216, 255, 98, 0.14);
+  --lavender: #D6DEFF;
+  --cobalt: #3B5BFF;
+  --bg-base: #111214;
+  --bg-card: #1D1F24;
+  --bg-elevated: #252830;
+  --border-subtle: #2A2D35;
 }
 
 @layer base {
@@ -31,7 +34,7 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #292C34;
+    background: #2A2D35;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -42,6 +45,17 @@
   input[type="time"] {
     color-scheme: dark;
   }
+}
+
+.striped-track {
+  background-color: #141519;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 3px,
+    transparent 3px,
+    transparent 8px
+  );
 }
 
 @keyframes fadeIn {

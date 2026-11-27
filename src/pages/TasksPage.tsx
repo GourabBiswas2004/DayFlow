@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus, Search, CheckSquare, X } from 'lucide-react';
+import { Plus, Search, CheckSquare, X, ArrowLeft } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Priority, Task, TASK_CATEGORIES } from '../types';
 import { getTodayISO } from '../utils/dateUtils';
@@ -8,20 +8,12 @@ import { QuickTodoBuilder } from '../components/tasks/QuickTodoBuilder';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 
-type TaskTab = 'all' | 'today' | 'upcoming' | 'completed' | 'important' | 'overdue';
-
-const TABS: { id: TaskTab; label: string }[] = [
-  { id: 'all', label: 'All Tasks' },
-  { id: 'today', label: 'Today' },
-  { id: 'upcoming', label: 'Upcoming' },
-  { id: 'overdue', label: 'Overdue' },
-  { id: 'important', label: 'Important' },
-  { id: 'completed', label: 'Completed' },
-];
+type TaskTab = 'all' | 'completed' | 'in_progress' | 'today' | 'important';
 
 export function TasksPage() {
   const {
     tasks,
+    setActivePage,
     openTaskModal,
     setTaskModalState,
     toggleTaskCompletion,
@@ -34,26 +26,40 @@ export function TasksPage() {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [priorityFilter, setPriorityFilter] = useState<'all' | Priority>('all');
-  const [dateFilter, setDateFilter] = useState<string>('');
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
   const [draggedId, setDraggedId] = useState<string | null>(null);
 
   const todayISO = getTodayISO();
 
+  const counts = useMemo(
+    () => ({
+      all: tasks.length,
+      completed: tasks.filter((t) => t.completed).length,
+      in_progress: tasks.filter((t) => !t.completed).length,
+      today: tasks.filter((t) => t.dueDate === todayISO).length,
+      important: tasks.filter((t) => t.important).length,
+    }),
+    [tasks, todayISO]
+  );
+
+  const tabs: { id: TaskTab; label: string; count: number }[] = [
+    { id: 'all', label: 'All task', count: counts.all },
+    { id: 'completed', label: 'Completed', count: counts.completed },
+    { id: 'in_progress', label: 'In progress', count: counts.in_progress },
+    { id: 'today', label: 'Today', count: counts.today },
+    { id: 'important', label: 'Important', count: counts.important },
+  ];
+
   const filteredTasks = useMemo(() => {
     return tasks
       .filter((task) => {
         if (activeTab === 'today' && task.dueDate !== todayISO) return false;
-        if (activeTab === 'upcoming' && (task.dueDate <= todayISO || task.completed))
-          return false;
-        if (activeTab === 'overdue' && (task.dueDate >= todayISO || task.completed))
-          return false;
+        if (activeTab === 'in_progress' && task.completed) return false;
         if (activeTab === 'completed' && !task.completed) return false;
         if (activeTab === 'important' && !task.important) return false;
 
         if (categoryFilter !== 'all' && task.category !== categoryFilter) return false;
         if (priorityFilter !== 'all' && task.priority !== priorityFilter) return false;
-        if (dateFilter && task.dueDate !== dateFilter) return false;
 
         if (search.trim()) {
           const q = search.toLowerCase();
@@ -71,13 +77,10 @@ export function TasksPage() {
         if (a.dueDate !== b.dueDate) return a.dueDate.localeCompare(b.dueDate);
         return (a.startTime ?? '99:99').localeCompare(b.startTime ?? '99:99');
       });
-  }, [tasks, activeTab, todayISO, categoryFilter, priorityFilter, dateFilter, search]);
+  }, [tasks, activeTab, todayISO, categoryFilter, priorityFilter, search]);
 
   const hasActiveFilters =
-    search.trim() !== '' ||
-    categoryFilter !== 'all' ||
-    priorityFilter !== 'all' ||
-    dateFilter !== '';
+    search.trim() !== '' || categoryFilter !== 'all' || priorityFilter !== 'all';
 
   const handleDrop = async (targetId: string) => {
     if (!draggedId || draggedId === targetId) return;
@@ -92,50 +95,73 @@ export function TasksPage() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">My Tasks</h1>
-          <p className="text-sm text-[#9CA3AF] mt-0.5">
-            Drag to reorder, filter by status, or search across all your tasks
-          </p>
+    <div className="space-y-5 animate-fade-in">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActivePage('dashboard')}
+            className="w-10 h-10 rounded-full bg-[#1D1F24] border border-[#2A2D35] text-white flex items-center justify-center hover:border-[#D8FF62] transition-colors"
+            aria-label="Back to Today"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              My Tasks
+            </h1>
+            <p className="text-xs text-[#9CA3AF]">
+              Organize, prioritize, and track your progress
+            </p>
+          </div>
         </div>
+
         <button
           type="button"
           onClick={() => openTaskModal()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#D8FF62] hover:bg-[#C8F24B] text-[#111214] text-xs font-semibold transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>New Task</span>
         </button>
       </div>
 
-      {/* Quick To-Do List Builder */}
-      <QuickTodoBuilder />
-
-      {/* Category Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-        {TABS.map((tab) => {
+      {/* Reference-Style Pill Tabs with Count Badges */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${
+              className={`inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
                 isActive
-                  ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-white'
-                  : 'bg-[#191B21] border-[#292C34] text-[#9CA3AF] hover:text-white'
+                  ? 'bg-[#D8FF62] border-[#D8FF62] text-[#111214]'
+                  : 'bg-[#1D1F24] border-[#2A2D35] text-[#D1D5DB] hover:border-[#3A3F4B]'
               }`}
             >
-              {tab.label}
+              <span>{tab.label}</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  isActive
+                    ? 'bg-[#111214] text-white'
+                    : 'bg-[#141519] text-[#9CA3AF]'
+                }`}
+              >
+                {String(tab.count).padStart(2, '0')}
+              </span>
             </button>
           );
         })}
       </div>
 
+      {/* Quick To-Do Builder */}
+      <QuickTodoBuilder />
+
       {/* Search & Filter Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#191B21] border border-[#292C34] rounded-2xl p-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-[#1D1F24] border border-[#2A2D35] rounded-2xl p-3">
         <div className="relative">
           <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -143,14 +169,14 @@ export function TasksPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tasks..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#101114] border border-[#292C34] text-xs text-white placeholder-[#6B7280] focus:outline-none focus:border-[var(--accent)]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#141519] border border-[#2A2D35] text-xs text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62]"
           />
         </div>
 
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-[#101114] border border-[#292C34] text-xs text-white focus:outline-none focus:border-[var(--accent)]"
+          className="px-3 py-2 rounded-xl bg-[#141519] border border-[#2A2D35] text-xs text-white focus:outline-none focus:border-[#D8FF62]"
           aria-label="Filter by category"
         >
           <option value="all">All Categories</option>
@@ -161,26 +187,18 @@ export function TasksPage() {
           ))}
         </select>
 
-        <select
-          value={priorityFilter}
-          onChange={(e) => setPriorityFilter(e.target.value as 'all' | Priority)}
-          className="px-3 py-2 rounded-xl bg-[#101114] border border-[#292C34] text-xs text-white focus:outline-none focus:border-[var(--accent)]"
-          aria-label="Filter by priority"
-        >
-          <option value="all">All Priorities</option>
-          <option value="high">High Priority</option>
-          <option value="medium">Medium Priority</option>
-          <option value="low">Low Priority</option>
-        </select>
-
         <div className="flex items-center gap-2">
-          <input
-            type="date"
-            value={dateFilter}
-            onChange={(e) => setDateFilter(e.target.value)}
-            className="flex-1 px-3 py-2 rounded-xl bg-[#101114] border border-[#292C34] text-xs text-white focus:outline-none focus:border-[var(--accent)]"
-            aria-label="Filter by date"
-          />
+          <select
+            value={priorityFilter}
+            onChange={(e) => setPriorityFilter(e.target.value as 'all' | Priority)}
+            className="flex-1 px-3 py-2 rounded-xl bg-[#141519] border border-[#2A2D35] text-xs text-white focus:outline-none focus:border-[#D8FF62]"
+            aria-label="Filter by priority"
+          >
+            <option value="all">All Priorities</option>
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
           {hasActiveFilters && (
             <button
               type="button"
@@ -188,10 +206,8 @@ export function TasksPage() {
                 setSearch('');
                 setCategoryFilter('all');
                 setPriorityFilter('all');
-                setDateFilter('');
               }}
-              className="p-2 rounded-xl bg-[#101114] border border-[#292C34] text-[#9CA3AF] hover:text-white"
-              title="Clear filters"
+              className="p-2 rounded-xl bg-[#141519] border border-[#2A2D35] text-[#9CA3AF] hover:text-white"
               aria-label="Clear filters"
             >
               <X className="w-3.5 h-3.5" />
@@ -214,7 +230,7 @@ export function TasksPage() {
           onAction={() => openTaskModal()}
         />
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {filteredTasks.map((task) => (
             <TaskCard
               key={task.id}

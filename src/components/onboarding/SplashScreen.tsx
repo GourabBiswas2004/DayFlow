@@ -55,30 +55,30 @@ export function SplashScreen({
         className="splash-glow absolute w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, rgba(139,124,255,0.22) 0%, rgba(139,124,255,0.06) 45%, rgba(16,17,20,0) 72%)',
+            'radial-gradient(circle, rgba(216,255,98,0.18) 0%, rgba(59,91,255,0.08) 45%, rgba(17,18,20,0) 72%)',
         }}
       />
 
       <div className="relative z-10 flex flex-col items-center text-center px-6">
         {/* Step 2: DayFlow Geometric Logo Reveal */}
         <div
-          className="splash-logo w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#191B21] border border-[#292C34] flex items-center justify-center mb-7"
+          className="splash-logo w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#1D1F24] border border-[#2A2D35] flex items-center justify-center mb-7"
           style={{
             boxShadow:
-              '0 0 40px rgba(139, 124, 255, 0.28), 0 12px 32px rgba(0, 0, 0, 0.5)',
+              '0 0 42px rgba(216, 255, 98, 0.22), 0 12px 32px rgba(0, 0, 0, 0.5)',
           }}
         >
           <svg viewBox="0 0 64 64" className="w-12 h-12 sm:w-14 sm:h-14" fill="none">
-            <circle cx="32" cy="32" r="21" stroke="#292C34" strokeWidth="4.5" />
+            <circle cx="32" cy="32" r="21" stroke="#2A2D35" strokeWidth="4.5" />
             <path
               d="M32 11 A21 21 0 1 1 13.8 42.5"
-              stroke="#8B7CFF"
+              stroke="#D8FF62"
               strokeWidth="4.5"
               strokeLinecap="round"
             />
             <path
               d="M23.5 32.5 L29.5 38.5 L42 25"
-              stroke="#22C55E"
+              stroke="#D6DEFF"
               strokeWidth="4.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -92,7 +92,7 @@ export function SplashScreen({
             <span
               key={idx}
               className={`splash-letter ${
-                idx >= 3 ? 'text-[#C4BCFF]' : 'text-white'
+                idx >= 3 ? 'text-[#D8FF62]' : 'text-white'
               }`}
               style={{
                 animationDelay: `${0.62 + idx * 0.11}s`,

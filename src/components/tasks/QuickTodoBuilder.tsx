@@ -130,10 +130,10 @@ export function QuickTodoBuilder() {
   };
 
   return (
-    <section className="bg-[#191B21]/85 backdrop-blur-md border border-[#292C34] rounded-2xl p-4 sm:p-5 space-y-3.5">
+    <section className="bg-[#1D1F24] border border-[#2A2D35] rounded-3xl p-4 sm:p-5 space-y-3.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[var(--accent)]" />
+          <Sparkles className="w-4 h-4 text-[#D8FF62]" />
           <h2 className="text-sm font-semibold text-white">Quick To-Do</h2>
         </div>
         <span className="text-[11px] text-[#9CA3AF]">
@@ -149,14 +149,14 @@ export function QuickTodoBuilder() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="What do you want to do today?"
-            className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#101114]/90 border border-[#292C34] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[var(--accent)]"
+            className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-[#141519] border border-[#2A2D35] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62]"
           />
           <button
             type="submit"
             disabled={!title.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-40 text-white text-xs font-semibold transition-all active:scale-95 shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#D8FF62] hover:bg-[#C8F24B] disabled:opacity-40 text-[#111214] text-xs font-bold transition-all active:scale-95 shrink-0"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Add</span>
           </button>
         </div>
@@ -165,7 +165,7 @@ export function QuickTodoBuilder() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-[#101114]/90 border border-[#292C34] text-xs text-[#D1D5DB] focus:outline-none focus:border-[var(--accent)]"
+            className="px-3 py-1.5 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-[#D1D5DB] focus:outline-none focus:border-[#D8FF62]"
             aria-label="Task category"
           >
             {TASK_CATEGORIES.map((cat) => (
@@ -179,7 +179,7 @@ export function QuickTodoBuilder() {
             <button
               type="button"
               onClick={() => setShowTimeInput(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101114]/90 border border-[#292C34] text-xs text-[#9CA3AF] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-[#9CA3AF] hover:text-white transition-colors"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Set time</span>
@@ -189,7 +189,7 @@ export function QuickTodoBuilder() {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="px-3 py-1 rounded-lg bg-[#101114]/90 border border-[#292C34] text-xs text-white focus:outline-none focus:border-[var(--accent)]"
+              className="px-3 py-1 rounded-full bg-[#141519] border border-[#2A2D35] text-xs text-white focus:outline-none focus:border-[#D8FF62]"
               aria-label="Task time"
             />
           )}
@@ -206,16 +206,16 @@ export function QuickTodoBuilder() {
               key={preset.title}
               type="button"
               onClick={() => handleAddPreset(preset)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all active:scale-95 ${
                 added
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-[#101114]/80 border-[#292C34] text-[#D1D5DB] hover:border-[var(--accent)] hover:text-white'
+                  ? 'bg-[#D8FF62]/15 border-[#D8FF62]/40 text-[#D8FF62]'
+                  : 'bg-[#141519] border-[#2A2D35] text-[#D1D5DB] hover:border-[#D8FF62] hover:text-white'
               }`}
             >
               {added ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <Check className="w-3.5 h-3.5 text-[#D8FF62]" />
               ) : (
-                <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <Icon className="w-3.5 h-3.5 text-[#D6DEFF]" />
               )}
               <span>{preset.title}</span>
             </button>

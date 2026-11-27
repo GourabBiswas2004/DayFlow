@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles, CheckCircle2, User, Briefcase, Calendar } from 'lucide-react';
+import { ArrowUpRight, User, Briefcase, Calendar, TrendingUp, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seedSampleData } from '../../db/database';
 
 const PROFESSION_SUGGESTIONS = [
   'Student',
-  'Software Developer',
+  'Developer',
   'Designer',
   'Entrepreneur',
-  'Working Professional',
   'Freelancer',
 ];
 
@@ -26,7 +25,7 @@ export function WelcomeScreen() {
     e.preventDefault();
     if (submitting) return;
     if (!name.trim()) {
-      setError('Please enter your name to get started.');
+      setError('Please enter your name to continue.');
       return;
     }
     const parsedAge = age.trim() ? Number(age) : undefined;
@@ -56,43 +55,75 @@ export function WelcomeScreen() {
 
   return (
     <div className="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-lg bg-[#191B21]/90 backdrop-blur-xl border border-[#292C34] rounded-3xl p-7 sm:p-10 shadow-2xl animate-scale-in">
-        {/* Logo */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-2xl bg-[#101114] border border-[#292C34] flex items-center justify-center">
-            <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-              <circle cx="18" cy="18" r="11" stroke="#292C34" strokeWidth="3" />
-              <path
-                d="M18 7 A11 11 0 1 1 8.5 23.5"
-                stroke="#8B7CFF"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <path
-                d="M13.5 18.2 L16.6 21.3 L23.2 14.5"
-                stroke="#22C55E"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <div>
-            <span className="text-lg font-bold text-white tracking-tight block leading-none">
-              DayFlow
+      <div className="w-full max-w-md bg-[#16171B]/95 backdrop-blur-xl border border-[#2A2D35] rounded-[28px] p-6 sm:p-8 shadow-2xl animate-scale-in">
+        {/* Top Row: Eyebrow + Decorative Badges */}
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-[#9CA3AF] uppercase">
+            DayFlow · Pro Active
+          </span>
+          <div className="flex items-center -space-x-2">
+            <span className="w-9 h-9 rounded-full bg-[#3B5BFF] text-white text-xs font-bold flex items-center justify-center shadow">
+              24
             </span>
-            <span className="text-xs text-[#9CA3AF]">Personal Daily Routine & To-Do</span>
+            <span className="w-9 h-9 rounded-full bg-[#D8FF62] text-[#111214] flex items-center justify-center shadow">
+              <TrendingUp className="w-4 h-4" />
+            </span>
           </div>
         </div>
 
-        <h1 className="text-3xl font-bold text-white tracking-tight">
-          Make Every Day Count.
+        <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.12]">
+          Take Charge Of Your Activity
         </h1>
-        <p className="text-[#9CA3AF] mt-2 text-sm leading-relaxed">
-          Tell us a little about yourself to personalize your daily routine and to-do space.
+        <p className="text-[#9CA3AF] mt-2.5 text-sm leading-relaxed">
+          Organize daily tasks, healthy habits, and routines effortlessly.
         </p>
 
-        <form onSubmit={handleStart} className="mt-6 space-y-4">
+        {/* Mini Bento Graphics Preview */}
+        <div className="grid grid-cols-2 gap-3 my-5">
+          <div className="p-3.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] flex flex-col justify-between">
+            <span className="text-[11px] text-[#9CA3AF]">Daily Flow</span>
+            <div className="my-2 flex items-center justify-center">
+              <svg viewBox="0 0 80 46" className="w-20 h-11">
+                <path
+                  d="M 10 40 A 30 30 0 0 1 70 40"
+                  fill="none"
+                  stroke="#2A2D35"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 10 40 A 30 30 0 0 1 56 15"
+                  fill="none"
+                  stroke="#D6DEFF"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+            <span className="text-[10px] text-center py-1 px-2 rounded-lg bg-[#141519] text-[#D1D5DB]">
+              Build consistency
+            </span>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] flex flex-col justify-between">
+            <div className="flex items-baseline justify-between">
+              <span className="text-lg font-bold text-white">78%</span>
+              <span className="text-[10px] text-[#D8FF62]">Productivity</span>
+            </div>
+            <div className="flex items-end gap-1.5 h-12 mt-2">
+              {[45, 75, 58, 95, 70].map((h, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 rounded-t-md bg-[#D8FF62]"
+                  style={{ height: `${h}%`, opacity: 0.75 + idx * 0.05 }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Profile Form */}
+        <form onSubmit={handleStart} className="space-y-3.5">
           {error && (
             <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-400">
               {error}
@@ -100,66 +131,51 @@ export function WelcomeScreen() {
           )}
 
           <div>
-            <label className="block text-xs font-medium text-[#D1D5DB] mb-1.5">
-              Your Name *
-            </label>
             <div className="relative">
               <User className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Alex"
+                placeholder="Your Name *"
                 autoFocus
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#101114]/90 border border-[#292C34] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62] transition-colors"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label className="block text-xs font-medium text-[#D1D5DB] mb-1.5">
-                Age
-              </label>
-              <div className="relative">
-                <Calendar className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="number"
-                  min={5}
-                  max={120}
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                  placeholder="e.g., 22"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#101114]/90 border border-[#292C34] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[var(--accent)]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#D1D5DB] mb-1.5">
-                Wake-Up Time
-              </label>
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="relative">
+              <Calendar className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
-                type="time"
-                value={wakeUpTime}
-                onChange={(e) => setWakeUpTime(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#101114]/90 border border-[#292C34] text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                type="number"
+                min={5}
+                max={120}
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                placeholder="Age"
+                className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62]"
               />
             </div>
+
+            <input
+              type="time"
+              value={wakeUpTime}
+              onChange={(e) => setWakeUpTime(e.target.value)}
+              aria-label="Wake-up time"
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] text-sm text-white focus:outline-none focus:border-[#D8FF62]"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#D1D5DB] mb-1.5">
-              Profession / Role
-            </label>
             <div className="relative">
               <Briefcase className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={profession}
                 onChange={(e) => setProfession(e.target.value)}
-                placeholder="e.g., Student, Developer, Designer..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#101114]/90 border border-[#292C34] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[var(--accent)]"
+                placeholder="Profession (e.g., Student, Developer)"
+                className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#1D1F24] border border-[#2A2D35] text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#D8FF62]"
               />
             </div>
             <div className="flex flex-wrap gap-1.5 mt-2">
@@ -168,10 +184,10 @@ export function WelcomeScreen() {
                   key={p}
                   type="button"
                   onClick={() => setProfession(p)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors ${
                     profession === p
-                      ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-white'
-                      : 'bg-[#101114]/70 border-[#292C34] text-[#9CA3AF] hover:text-white'
+                      ? 'bg-[#D8FF62] border-[#D8FF62] text-[#111214]'
+                      : 'bg-[#1D1F24] border-[#2A2D35] text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   {p}
@@ -183,33 +199,25 @@ export function WelcomeScreen() {
           <button
             type="button"
             onClick={() => setIncludeSamples((v) => !v)}
-            className={`w-full flex items-center gap-3 p-3.5 rounded-xl border text-left transition-colors ${
-              includeSamples
-                ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-white'
-                : 'bg-[#101114]/80 border-[#292C34] text-[#9CA3AF]'
-            }`}
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs text-[#9CA3AF] hover:text-white transition-colors"
           >
             <CheckCircle2
-              className={`w-5 h-5 shrink-0 ${
-                includeSamples ? 'text-[var(--accent)]' : 'text-[#4B5563]'
+              className={`w-4 h-4 shrink-0 ${
+                includeSamples ? 'text-[#D8FF62]' : 'text-[#4B5563]'
               }`}
             />
-            <div>
-              <p className="text-sm font-medium">Include everyday tasks, routines & habits</p>
-              <p className="text-xs text-[#9CA3AF]">
-                Adds Wake up, Drink water, Breakfast, Walk & Sleep tasks you can edit anytime
-              </p>
-            </div>
+            <span>Include starter daily tasks (Wake up, Drink water, Meals, Walk)</span>
           </button>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm shadow-lg transition-all active:scale-[0.99]"
+            className="w-full flex items-center justify-between p-1.5 pl-6 rounded-full bg-[#1D1F24] border border-[#2A2D35] hover:border-[#D8FF62]/60 text-white font-semibold text-sm transition-all active:scale-[0.99]"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>Continue to DayFlow</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Get Started</span>
+            <span className="w-10 h-10 rounded-full bg-[#D8FF62] text-[#111214] flex items-center justify-center">
+              <ArrowUpRight className="w-5 h-5" />
+            </span>
           </button>
         </form>
       </div>
