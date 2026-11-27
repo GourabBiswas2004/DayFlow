@@ -199,10 +199,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const showToast = useCallback(
     (message: string, type: ToastMessage['type'] = 'success') => {
       const id = generateId();
-      setToasts((prev) => [...prev, { id, message, type }]);
+      setToasts((prev) => [...prev.slice(-1), { id, message, type }]);
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 3400);
+      }, 2400);
     },
     []
   );
@@ -210,6 +210,37 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  // Roll over completed recurring tasks when a new day arrives
+  const rolloverDoneRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!settingsReady || tasks.length === 0) return;
+    const todayISO = getTodayISO();
+    if (rolloverDoneRef.current === todayISO) return;
+    rolloverDoneRef.current = todayISO;
+
+    const toReopen = tasks.filter(
+      (t) => t.completed && t.recurring !== 'none' && t.dueDate < todayISO
+    );
+    if (toReopen.length === 0) return;
+
+    db.transaction('rw', db.tasks, async () => {
+      for (const task of toReopen) {
+        let nextDate = getNextRecurringDate(task.dueDate, task.recurring);
+        while (nextDate && nextDate < todayISO) {
+          nextDate = getNextRecurringDate(nextDate, task.recurring);
+        }
+        if (nextDate) {
+          await db.tasks.update(task.id, {
+            dueDate: nextDate,
+            completed: false,
+            status: 'pending',
+            completedAt: undefined,
+          });
+        }
+      }
+    });
+  }, [settingsReady, tasks]);
 
   // ---------- Persistent Pomodoro 2.0 Timer (wall-clock accurate) ----------
   const [focusMode, setFocusMode] = useState<FocusTimerMode>('focus');
@@ -436,32 +467,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       if (nextCompleted) {
         playChime(settings.soundEnabled);
-        if (task.recurring !== 'none') {
-          const nextDate = getNextRecurringDate(task.dueDate, task.recurring);
-          if (nextDate) {
-            const existingNext = await db.tasks
-              .where('dueDate')
-              .equals(nextDate)
-              .filter((t) => t.title === task.title && t.recurring === task.recurring)
-              .first();
-            if (!existingNext) {
-              await db.tasks.put({
-                ...task,
-                id: generateId(),
-                dueDate: nextDate,
-                originalDueDate: undefined,
-                rescheduleCount: 0,
-                completed: false,
-                status: 'pending',
-                completedAt: undefined,
-                createdAt: new Date().toISOString(),
-              });
-              showToast(`Task completed! Next scheduled for ${nextDate}`);
-              return;
-            }
-          }
-        }
-        showToast('Task completed');
+        showToast(
+          task.recurring !== 'none'
+            ? 'Task completed! Will reopen on its next scheduled day.'
+            : 'Task completed'
+        );
       } else {
         showToast('Task marked as pending', 'info');
       }

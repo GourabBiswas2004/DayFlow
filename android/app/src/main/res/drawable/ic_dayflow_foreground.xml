@@ -7,28 +7,28 @@
 
     <!-- Subtle inner card circle -->
     <path
-        android:fillColor="#191B21"
+        android:fillColor="#161920"
         android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z" />
 
     <!-- Subtle track ring -->
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="#292C34"
+        android:strokeColor="#2A2E39"
         android:strokeWidth="5"
         android:pathData="M54,31 A23,23 0 1,1 53.99,31 Z" />
 
-    <!-- DayFlow Violet Progress Arc -->
+    <!-- DayFlow Ice-Blue Progress Arc -->
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="#8B7CFF"
+        android:strokeColor="#BDD6FF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
         android:pathData="M54,31 A23,23 0 1,1 31,54" />
 
-    <!-- DayFlow Green Checkmark -->
+    <!-- Crisp White Checkmark -->
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="#22C55E"
+        android:strokeColor="#FFFFFF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

@@ -6,6 +6,7 @@ import {
   MoonStar,
   ListTodo,
   X,
+  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Task } from '../types';
@@ -13,6 +14,7 @@ import {
   addDaysISO,
   formatDisplayDate,
   formatTime12h,
+  getDailyQuote,
   getGreeting,
   getTodayISO,
 } from '../utils/dateUtils';
@@ -55,6 +57,7 @@ export function DashboardPage() {
   }, []);
 
   const greeting = getGreeting();
+  const dailyQuote = useMemo(() => getDailyQuote(), []);
 
   const currentHHMM = `${String(nowClock.getHours()).padStart(2, '0')}:${String(
     nowClock.getMinutes()
@@ -225,7 +228,7 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Daily Productivity Heading + Ice-Blue Hero Card */}
+      {/* Daily Productivity Heading + Quote + Ice-Blue Hero Card */}
       <section className="space-y-3.5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -234,37 +237,54 @@ export function DashboardPage() {
           <p className="text-xs text-[#9CA3AF] mt-0.5">
             {formatDisplayDate(todayISO)}
           </p>
+          <p className="text-xs sm:text-sm text-[#BDD6FF]/90 mt-2 flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-[#BDD6FF] shrink-0" />
+            <span className="italic">“{dailyQuote}”</span>
+          </p>
         </div>
 
         {!hideProgressCard && (
-          <div className="bg-[#BDD6FF] text-[#0B0D12] rounded-3xl p-5 shadow-xl relative">
-            <div className="flex items-start justify-between gap-3">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#DCEAFF] via-[#BDD6FF] to-[#98BDFC] text-[#0B0D12] rounded-3xl p-5 sm:p-6 shadow-2xl">
+            {/* Subtle decorative background rings */}
+            <svg
+              className="absolute -right-8 -bottom-10 w-44 h-44 opacity-20 pointer-events-none"
+              viewBox="0 0 160 160"
+              fill="none"
+            >
+              <circle cx="80" cy="80" r="64" stroke="#0B0D12" strokeWidth="10" />
+              <circle cx="80" cy="80" r="42" stroke="#0B0D12" strokeWidth="6" />
+            </svg>
+
+            <div className="relative z-10 flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-bold tracking-tight">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0B0D12]/10 text-[#0B0D12]/80 mb-1.5">
+                  Daily Overview
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight">
                   Priority Task Progress
                 </h3>
                 <p className="text-xs text-[#0B0D12]/75 font-medium mt-0.5">
-                  {completedCount}/{totalCount} is Completed
+                  {completedCount}/{totalCount} Tasks Completed
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setHideProgressCard(true)}
-                className="w-7 h-7 rounded-full bg-white text-[#0B0D12] flex items-center justify-center hover:opacity-80 transition-opacity shrink-0"
+                className="w-7 h-7 rounded-full bg-white/80 text-[#0B0D12] flex items-center justify-center hover:bg-white transition-colors shrink-0"
                 aria-label="Dismiss progress card"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <div className="flex-1 h-2.5 rounded-full bg-white/50 overflow-hidden">
+            <div className="relative z-10 mt-5 flex items-center justify-between gap-3">
+              <div className="flex-1 h-2.5 rounded-full bg-white/55 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-[#0B0D12] transition-all duration-500"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <span className="text-xs font-bold tabular-nums shrink-0">
+              <span className="text-sm font-extrabold tabular-nums shrink-0">
                 {progressPct}%
               </span>
             </div>

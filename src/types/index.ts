@@ -191,10 +191,10 @@ export const HABIT_CATEGORIES = [
 ] as const;
 
 export const ACCENT_COLORS = [
+  { name: 'Ice Blue', value: '#BDD6FF', hover: '#A6C8FF' },
   { name: 'Violet', value: '#8B7CFF', hover: '#7A69F0' },
   { name: 'Indigo', value: '#6366F1', hover: '#5254E1' },
   { name: 'Sky', value: '#38BDF8', hover: '#20A9E6' },
   { name: 'Emerald', value: '#22C55E', hover: '#18AC4E' },
   { name: 'Rose', value: '#F43F5E', hover: '#DF2948' },
-  { name: 'Amber', value: '#F59E0B', hover: '#D98606' },
 ] as const;

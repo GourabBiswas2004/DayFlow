@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NavPage } from '../../types';
+import { getTodayISO } from '../../utils/dateUtils';
 
 export const NAV_ITEMS: { id: NavPage; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Today', icon: LayoutDashboard },
@@ -33,7 +34,10 @@ export function Sidebar() {
     updateSettings,
     tasks,
   } = useApp();
-  const pendingCount = tasks.filter((t) => !t.completed).length;
+  const todayISO = getTodayISO();
+  const pendingCount = tasks.filter(
+    (t) => !t.completed && t.dueDate <= todayISO
+  ).length;
 
   return (
     <aside className="hidden md:flex md:flex-col md:w-64 lg:w-68 shrink-0 bg-[#11141B]/85 backdrop-blur-xl border-r border-white/10 h-screen sticky top-0 select-none">

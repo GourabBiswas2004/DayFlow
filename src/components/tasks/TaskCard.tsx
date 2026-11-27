@@ -56,10 +56,10 @@ export function TaskCard({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`group relative rounded-3xl p-4 sm:p-5 border transition-all duration-200 ${
+      className={`group relative rounded-3xl p-4 sm:p-5 border transition-all duration-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] ${
         task.completed
-          ? 'bg-[#161920]/50 border-white/5 opacity-70'
-          : 'bg-[#161920]/90 backdrop-blur-md border-white/10 hover:border-white/20'
+          ? 'bg-[#161920]/45 border-white/5 opacity-70'
+          : 'bg-[#161920]/90 backdrop-blur-md border-white/10 hover:border-[#BDD6FF]/35 hover:-translate-y-0.5'
       }`}
     >
       <div className="flex items-start gap-3">
