@@ -284,12 +284,19 @@ export function SettingsPage() {
           </div>
         </div>
 
-        <div className="pt-2">
+        <div className="pt-2 flex flex-wrap items-center gap-3">
           <button
             type="submit"
             className="px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors"
           >
             Save Changes
+          </button>
+          <button
+            type="button"
+            onClick={() => updateSettings({ onboarded: false })}
+            className="px-4 py-2.5 rounded-xl bg-[#101114] border border-[#292C34] text-sm font-medium text-[#D1D5DB] hover:text-white hover:border-[#3A3F4B] transition-colors"
+          >
+            Open Profile Setup Screen
           </button>
         </div>
       </form>

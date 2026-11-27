@@ -14,6 +14,7 @@ import {
   Settings,
   Plus,
   Zap,
+  LogOut,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NavPage } from '../../types';
@@ -41,6 +42,7 @@ export function Sidebar() {
     settings,
     openTaskModal,
     setQuickCaptureOpen,
+    updateSettings,
     tasks,
   } = useApp();
   const pendingCount = tasks.filter((t) => !t.completed).length;
@@ -134,13 +136,13 @@ export function Sidebar() {
       </nav>
 
       {/* User Footer */}
-      <div className="p-4 border-t border-[#292C34]">
+      <div className="p-4 border-t border-[#292C34] flex items-center gap-2">
         <button
           type="button"
           onClick={() => setActivePage('settings')}
-          className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#191B21] transition-colors text-left"
+          className="flex-1 min-w-0 flex items-center gap-3 p-2 rounded-xl hover:bg-[#191B21] transition-colors text-left"
         >
-          <div className="w-8 h-8 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/40 flex items-center justify-center text-xs font-semibold text-[var(--accent)] uppercase">
+          <div className="w-8 h-8 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/40 flex items-center justify-center text-xs font-semibold text-[var(--accent)] uppercase shrink-0">
             {settings.userName.slice(0, 2) || 'DF'}
           </div>
           <div className="min-w-0 flex-1">
@@ -149,6 +151,15 @@ export function Sidebar() {
               {settings.profession ? settings.profession : 'Offline Ready'}
             </p>
           </div>
+        </button>
+        <button
+          type="button"
+          onClick={() => updateSettings({ onboarded: false })}
+          className="p-2 rounded-xl text-[#9CA3AF] hover:text-white hover:bg-[#191B21] transition-colors shrink-0"
+          title="Switch Profile / Profile Setup"
+          aria-label="Switch profile"
+        >
+          <LogOut className="w-4 h-4" />
         </button>
       </div>
     </aside>

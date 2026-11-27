@@ -27,16 +27,11 @@ function DayFlowShell() {
   const { activePage, settings, isLoading } = useApp();
   const [splashDone, setSplashDone] = useState(false);
 
-  if (!splashDone) {
-    return (
-      <SplashScreen
-        isAppReady={!isLoading}
-        animationsEnabled={settings.animationsEnabled}
-        onFinish={() => setSplashDone(true)}
-      />
-    );
+  if (isLoading) {
+    return <div className="min-h-screen bg-[#0D0F14]" />;
   }
 
+  // New user sees the Login / Profile Setup page FIRST when opening the app
   if (!settings.onboarded) {
     return (
       <div className="relative min-h-screen bg-[#0D0F14]">
@@ -44,6 +39,17 @@ function DayFlowShell() {
         <WelcomeScreen />
         <ToastContainer />
       </div>
+    );
+  }
+
+  // Animated splash screen transitions smoothly into the Dashboard
+  if (!splashDone) {
+    return (
+      <SplashScreen
+        isAppReady={!isLoading}
+        animationsEnabled={settings.animationsEnabled}
+        onFinish={() => setSplashDone(true)}
+      />
     );
   }
 
